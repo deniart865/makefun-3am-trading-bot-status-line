@@ -15,7 +15,9 @@ ENTRY = (
 
 
 def main():
+    # Gate: UTF-8 text of 1-140 characters, not only white space.
     assert 1 <= len(ENTRY) <= 140, "entry must fit the 1-140 character gate"
+    assert ENTRY.strip(), "entry must not be only white space"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
